@@ -1,0 +1,97 @@
+### Task 1
+@baseUrl = http://localhost:5193/
+
+POST {{baseUrl}}/auth/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "fullName": "bob",
+  "email": "bob@gmail.com",
+  "password": "Password123@"
+}
+
+###
+POST {{baseUrl}}/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "bob@gmail.com",
+  "password": "Password123@"
+}
+
+###
+GET {{baseUrl}}/account/me HTTP/1.1
+
+###
+GET {{baseUrl}}/account/2fa/setup HTTP/1.1
+
+###
+POST {{baseUrl}}/account/2fa/enable HTTP/1.1
+Content-Type: application/json
+
+{
+  "code": "429585"
+}
+
+###
+POST {{baseUrl}}/auth/login/2fa HTTP/1.1
+Content-Type: application/json
+
+{
+  "code": "768877"
+}
+
+###
+POST {{baseUrl}}/account/2fa/disable HTTP/1.1
+Content-Type: application/json
+
+{
+  "password": "Password123@"
+}
+
+### Task 2
+POST {{baseUrl}}/account/2fa/recovery-codes/generate HTTP/1.1
+
+###
+POST {{baseUrl}}/auth/login/2fa/recovery-code HTTP/1.1
+Content-Type: application/json
+
+{
+  "recoveryCode": "XC52N-BV4WV"
+}
+
+###
+POST {{baseUrl}}/auth/login/2fa/email/send HTTP/1.1
+
+###
+POST {{baseUrl}}/auth/login/2fa/email HTTP/1.1
+Content-Type: application/json
+
+{
+  "code": "163948"
+}
+
+###
+POST {{baseUrl}}/account/2fa/sms/setup HTTP/1.1
+Content-Type: application/json
+
+{
+  "phoneNumber": "+1234567890"
+}
+
+###
+POST {{baseUrl}}/account/2fa/sms/enable HTTP/1.1
+Content-Type: application/json
+
+{
+  "phoneNumber": "+1234567890",
+  "code": "309516"
+}
+
+###
+POST {{baseUrl}}/auth/login/2fa/sms HTTP/1.1
+Content-Type: application/json
+
+{
+  "code": "922784"
+}
